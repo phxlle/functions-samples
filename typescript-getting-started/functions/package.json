@@ -2,11 +2,12 @@
   "name": "functions",
   "description": "Cloud Functions for Firebase",
   "dependencies": {
-    "firebase-admin": "~4.2.1",
-    "firebase-functions": "^0.5.7"
+    "firebase-admin": "^12.7.0",
+    "firebase-functions": "^6.6.0"
   },
   "devDependencies": {
-    "typescript": "^2.3.2"
+    "typescript": "^5.9.3",
+    "@types/node": "^22.19.0"
   },
   "scripts": {
     "build": "tsc",
@@ -14,5 +15,17 @@
     "deploy": "tsc && firebase deploy --only functions"
   },
   "main": "build/index.js",
-  "private": true
+  "private": true,
+  "engines": {
+    "node": "22"
+  },
+  "overrides": {
+    "websocket-driver": "^0.8.3",
+    "protobufjs@6": "^6.11.6",
+    "protobufjs@7": "^7.6.6"
+  },
+  "resolutions": {
+    "websocket-driver": "^0.8.3",
+    "@types/node": "^22.19.0"
+  }
 }
