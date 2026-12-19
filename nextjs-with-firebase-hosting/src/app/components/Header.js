@@ -2,10 +2,6 @@ import Link from 'next/link';
 
 export default ({ pathname }) =>
   <header>
-    <Link href="/">
-      <a className={pathname === '/' && 'is-active'}>Home</a>
-    </Link>{' '}
-    <Link href="/about">
-      <a className={pathname === '/about' && 'is-active'}>About</a>
-    </Link>
+    <Link href="/" className={pathname === '/' && 'is-active'}>Home</Link>{' '}
+    <Link href="/about" className={pathname === '/about' && 'is-active'}>About</Link>
   </header>;

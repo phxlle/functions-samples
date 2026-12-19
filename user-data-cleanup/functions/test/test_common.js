@@ -19,7 +19,7 @@
 const admin = require('firebase-admin');
 const chai = require('chai');
 const chaiAsPromised = require('chai-as-promised');
-const functions = require('firebase-functions');
+const functions = require('firebase-functions/v1');
 const sinon = require('sinon');
 
 /** test_common has require statements for all the modules. */

@@ -16,9 +16,9 @@
 'use strict';
 
 const admin = require('firebase-admin');
-const functions = require('firebase-functions');
+const functions = require('firebase-functions/v1');
 
-admin.initializeApp(functions.config().firebase);
+admin.initializeApp();
 const wipeout = require('./wipeout');
 
 const WIPEOUT_CONFIG = {
@@ -26,7 +26,7 @@ const WIPEOUT_CONFIG = {
     'db': admin.database(),
     'serverValue': admin.database.ServerValue,
     'users': functions.auth.user(),
-    'DB_URL': functions.config().firebase.databaseURL,
+    'DB_URL': admin.app().options.databaseURL,
   };
 
 wipeout.initialize(WIPEOUT_CONFIG);

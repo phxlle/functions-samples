@@ -20,7 +20,6 @@ const admin = testCommon.admin;
 const chai = testCommon.chai;
 const chaiAsPromised = testCommon.chaiAsPromised;
 const expect = testCommon.expect;
-const functions = testCommon.functions;
 const sinon = testCommon.sinon;
 
 describe('Wipeout', () => {
@@ -34,44 +33,24 @@ describe('Wipeout', () => {
   ];
 
   let wipeout;
-  let configStub;
   let refStub;
   let confirmStub;
-  let adminInitStub;
   before(() => {
     chai.use(chaiAsPromised);
 
-    // create database and configuration stubs
-    adminInitStub = sinon.stub(admin, 'initializeApp');
-    const databaseStub = sinon.stub(admin, 'database');
-
     refStub = sinon.stub();
-    databaseStub.returns({ref: refStub});
-    configStub = sinon.stub(functions, 'config').returns({
-      firebase: {
-        databaseURL: 'https://fakedb.firebaseio.com',
-      },
-      wipeout: {
-        path: '/users/#WIPEOUT_UID',
-      },
-    });
     confirmStub = sinon.stub();
     refStub.withArgs('/wipeout/confirm').returns({set: confirmStub});
 
     const WIPEOUT_CONFIG = {
       'admin': admin,
-      'db': admin.database(),
+      'db': {ref: refStub},
       'serverValue': admin.database.ServerValue,
-      'DB_URL': functions.config().firebase.databaseURL,
+      'DB_URL': 'https://fakedb.firebaseio.com',
     };
 
     wipeout = require('../wipeout');
     wipeout.initialize(WIPEOUT_CONFIG);
-  });
-
-  after(() => {
-    configStub.restore();
-    adminInitStub.restore();
   });
 
   it('should do preprocessing correctly', () => {

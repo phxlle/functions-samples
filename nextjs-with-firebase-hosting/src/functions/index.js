@@ -1,4 +1,4 @@
-const functions = require('firebase-functions');
+const functions = require('firebase-functions/v1');
 const next = require('next');
 
 var dev = process.env.NODE_ENV !== 'production';

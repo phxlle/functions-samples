@@ -27,14 +27,14 @@ const PATH_REGEX = /^\/?$|(^(?=\/))(\/(?=[^/\0])[^/\0]+)*\/?$/;
 
 const exp = require('./expression');
 const Access = require('./access');
-const functions = require('firebase-functions');
+const functions = require('firebase-functions/v1');
 
 
 /**
  * Initialize the wipeout library.
  * @param {object} wipeoutConfig contains the fields:
  *  'admin' module returned by require('firebase-admin')
- *  'functions' module returned by require('firebase-functions')
+ *  'functions' module returned by require('firebase-functions/v1')
  *  'DB_URL' the URL of the project's Firebase Realtime Database
  *  'WIPEOUT_UID' typically '$WIPEOUT_UID'; change in case of conflict
  *  'WRITE_SIGN': should be '.write',
@@ -564,7 +564,7 @@ const writeLog = (data, paths) =>
  * Log into RTDB after successful deletion.
  * @return {Promise}
  */
-exports.cleanupUserData = () => global.init.users.onDelete((event) => {
+exports.cleanupUserData = () => global.init.users.onDelete((user) => {
   const configPromise = global.init.db
         .ref(`${common.BOOK_KEEPING_PATH}/rules`).once('value');
   const confirmPromise = global.init.db
@@ -579,13 +579,13 @@ exports.cleanupUserData = () => global.init.users.onDelete((event) => {
                        'No data deleted at user deletion.');
     })
     .then((configs) =>
-          filterCondition(preProcess(configs, event.data.uid), event.data.uid)
+          filterCondition(preProcess(configs, user.uid), user.uid)
          )
-    .then((configs) => evalAuthVars(configs, event.data.uid))
+    .then((configs) => evalAuthVars(configs, user.uid))
     .then((configs) => evalExcepts(configs))
     .then((configs) => removeFreeVars(configs))
     .then((deletePaths) => deleteUser(deletePaths))
-    .then((paths) => writeLog(event.data, paths));
+    .then((paths) => writeLog(user, paths));
 });
 
 
